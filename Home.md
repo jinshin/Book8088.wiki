@@ -59,3 +59,7 @@ Stuff for Book8088 i've made :)
 * dumpbios
 
   Dumps BIOS :)
+
+* ch_int13h
+
+  Test TSR for USB floppy emulation. Takes over all requests to drive 0 and writes int 13h function accessed on the topleft corner. Installs only if USB drive present.
