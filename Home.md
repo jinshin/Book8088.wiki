@@ -63,3 +63,16 @@ Stuff for Book8088 i've made :)
 * ch_int13h
 
   Test TSR for USB floppy emulation. Takes over all requests to drive 0 and writes int 13h function accessed on the topleft corner. Installs only if USB drive present.
+
+* CGA4VGA
+
+  Finalizing the thing i wanted to do about three decades ago 😀
+
+  As you might noticed, CGA colors in graphics 320x200x4 modes on VGA are not always correct. Sometimes Cyan/Magenta/White is displayed instead of Green/Red/Yellow, Mode 5, that usually displays Cyan/Red/White, ignored completely.
+As i got my Book8088 with VGA card fixed - CL-GD5429 is no exclusion, so i decided to fix that.
+
+  GCA4VGA sits on INT 10h, and if mode 4 or 5 is set, puts correct values to VGA palette registers. More, it supports custom values for every palette, so you can make a CGA game black and white, or change colors completely for your liking.
+Tested in DOSBox vgaonly, on CL-GD5459 (Book8088) and Voodoo Banshee.
+
+  Usage is simple: run w/o parameters to install or to reset CGA palettes to default. Run with some config file name as parameter - it will install with those or update handler with new values.
+Look at full.cfg for help on setting values. Parser is very simple (it might take too much time to write good one in assembly).
