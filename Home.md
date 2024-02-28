@@ -76,3 +76,7 @@ Tested in DOSBox vgaonly, on CL-GD5459 (Book8088) and Voodoo Banshee.
 
   Usage is simple: run w/o parameters to install or to reset CGA palettes to default. Run with some config file name as parameter - it will install with those or update handler with new values.
 Look at full.cfg for help on setting values. Parser is very simple (it might take too much time to write good one in assembly).
+
+* KBD
+
+  TSR that replaces INT 09 and 16h handlers with code from Phatcode BIOS. I was struggling to make LoadRunner work normally, so that's one of the tests i made, as the game uses INT 16h for keyboard processing.
